@@ -1,21 +1,22 @@
 "use client"
 
 import { ArrowUp, MessageCircle } from "lucide-react"
-
-const actions = [
-  {
-    href: "https://wa.me/237699568073",
-    label: "WhatsApp",
-    icon: MessageCircle,
-  },
-  {
-    href: "#hero",
-    label: "Retour en haut",
-    icon: ArrowUp,
-  },
-]
+import { personalInfo } from "@/data/personal-info"
 
 export default function FloatingActions() {
+  const actions = [
+    {
+      href: `https://wa.me/${personalInfo.whatsapp?.replace(/\s+/g, '')}`,
+      label: "WhatsApp",
+      icon: MessageCircle,
+    },
+    {
+      href: "#hero",
+      label: "Retour en haut",
+      icon: ArrowUp,
+    },
+  ]
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
       {actions.map((action) => (
@@ -33,3 +34,4 @@ export default function FloatingActions() {
     </div>
   )
 }
+

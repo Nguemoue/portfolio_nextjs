@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Mail, Phone, MapPin, Share2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { personalInfo } from '@/data/personal-info'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -58,9 +59,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground mb-1">Adresse</h4>
-                  <p className="text-foreground/70">Nkolbisson, Yaoundé</p>
-                  <p className="text-foreground/70">Centre</p>
-                  <p className="text-foreground/70">Cameroun</p>
+                  <p className="text-foreground/70">{personalInfo.location}</p>
+                  <p className="text-foreground/70">{personalInfo.country}</p>
                 </div>
               </div>
 
@@ -72,7 +72,7 @@ export default function Contact() {
                   <h4 className="font-semibold text-foreground mb-1">Social Profiles</h4>
                   <div className="flex flex-wrap gap-3 text-sm text-foreground/70">
                     <a
-                      href="https://www.linkedin.com/in/nguemoue"
+                      href={personalInfo.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline hover:text-foreground"
@@ -80,7 +80,7 @@ export default function Contact() {
                       LinkedIn
                     </a>
                     <a
-                      href="https://www.github.com/Nguemoue"
+                      href={personalInfo.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline hover:text-foreground"
@@ -88,7 +88,7 @@ export default function Contact() {
                       GitHub
                     </a>
                     <a
-                      href="mailto:lucchuala@gmail.com"
+                      href={`mailto:${personalInfo.email}`}
                       className="underline hover:text-foreground"
                     >
                       Email
@@ -103,29 +103,33 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground mb-1">Email</h4>
-                  <p className="text-foreground/70">lucchuala@gmail.com</p>
+                  <p className="text-foreground/70">{personalInfo.email}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 bg-background border border-foreground/10 rounded-md">
-                <div className="w-12 h-12 border border-foreground/20 rounded-sm flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6" />
+              {personalInfo.phone && (
+                <div className="flex items-start gap-4 p-4 bg-background border border-foreground/10 rounded-md">
+                  <div className="w-12 h-12 border border-foreground/20 rounded-sm flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-1">Téléphone</h4>
+                    <p className="text-foreground/70">{personalInfo.phone}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-1">Téléphone</h4>
-                  <p className="text-foreground/70">+237 699 56 8073</p>
-                </div>
-              </div>
+              )}
 
-              <div className="flex items-start gap-4 p-4 bg-background border border-foreground/10 rounded-md">
-                <div className="w-12 h-12 border border-foreground/20 rounded-sm flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6" />
+              {personalInfo.whatsapp && (
+                <div className="flex items-start gap-4 p-4 bg-background border border-foreground/10 rounded-md">
+                  <div className="w-12 h-12 border border-foreground/20 rounded-sm flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-1">Whatsapp</h4>
+                    <p className="text-foreground/70">{personalInfo.whatsapp}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-1">Whatsapp</h4>
-                  <p className="text-foreground/70">+237 699 56 8073</p>
-                </div>
-              </div>
+              )}
             </div>
           </motion.div>
 
@@ -211,3 +215,4 @@ export default function Contact() {
     </section>
   )
 }
+
